@@ -7,7 +7,7 @@ Fixes the infinite reflection bug where two units wearing the same CU7Shield kee
 > ## ⚠️ Not needed on the new version (Wartales v1.0.49836)
 >
 > This mod was written for the **old version v1.0.48274**.
-> In **v1.0.49836** (Pirates of Belerion DLC update), Shiro Games **fixed this bug at the root**:
+> In **v1.0.49836** (Knights of Fardensa DLC update), Shiro Games **fixed this bug at the root**:
 > - Added the re-entrancy guard **`s.castOrigin?.kind != skill.kind`** to `skill/CU7Shield.skillEffect`
 > - Split the reflection itself into a **new skill `CU7Shield_Skill`** (`mode 0`, `specialAnim:"AttackShield"`) invoked via `castSkill(...)`
 >

@@ -7,7 +7,7 @@
 > ## ⚠️ 신버전(Wartales v1.0.49836)에서는 이 패치가 더 이상 필요하지 않습니다
 >
 > 이 모드는 **구버전 v1.0.48274 기준**으로 작성되었습니다.
-> **신버전 v1.0.49836**(Pirates of Belerion DLC 업데이트)에서 시로게임즈가 이 버그를 **근본 수정**했습니다:
+> **신버전 v1.0.49836**(Knights of Fardensa DLC 업데이트)에서 시로게임즈가 이 버그를 **근본 수정**했습니다:
 > - `skill/CU7Shield`의 `skillEffect`에 재진입 가드 **`s.castOrigin?.kind != skill.kind`** 추가
 > - 반사 자체를 **신규 스킬 `CU7Shield_Skill`**(`mode 0`, `specialAnim:"AttackShield"`)로 분리해 `castSkill(...)` 로 호출
 >
