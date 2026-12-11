@@ -18,8 +18,8 @@ Fixes the infinite reflection bug where two units wearing the same CU7Shield kee
 
 1. Download the latest `cu7shield-fix.zip` from this repository's **Releases**.
 2. Launch **WTMM** (Wartales Mod Manager) and put the zip into WTMM's `mods` folder (you can also drag and drop it onto the window).
-3. Check this mod in the list and click **Deploy**.
-4. To revert, turn this mod Off in WTMM or delete (Uninstall) it.
+3. Check this mod in the list and click **Apply Changes**.
+4. To revert, untick the mod in WTMM and press **Apply Changes**.
 
 > Environment: **WTMM launcher** · **Wartales v1.0.48274** · mod package `cu7shield-fix.zip` (v1.0.1, id `legbreaker.cu7shield-no-infinite-loop`)
 
@@ -50,7 +50,7 @@ In addition, it also records the **potential risk of the mustard tonic (`BeltAcc
 | Final fix (v1.0.1, **confirmed**) | A global `var retaliating` **re-entrancy guard** — blocks re-entrancy only while reflection is executing, normal reflection is preserved |
 | Mod | `mods_jackob\cu7shield-fix.zip` (v1.0.1, `legbreaker.cu7shield-no-infinite-loop`) |
 | Result | **In-game verification complete — "works very well" (infinite loop blocked + reflection preserved)** |
-| Rollback | Toggle/delete the mod in WTMM (restores vanilla) |
+| Rollback | Untick the mod in WTMM and press **Apply Changes** (restores vanilla) |
 | Accompanying note | Mustard tonic `BeltAccBarbs` = **same "fixed-value reflection" class** → potential infinite ping-pong risk (§9, **unpatched**) |
 
 Key line:
@@ -227,7 +227,7 @@ Patch operation (`JACKOB_CDB_PATCH_V1`):
 
 - User confirmation: **"works very well"**
 - Result: **infinite-loop blocking + reflection preservation both succeeded → v1.0.1 confirmed.**
-- Deprecated: v1.0.0 (`cu7shield-loopfix.zip`) is **not to be used** (if v1.0.0 is installed, turn it off or delete it and use only v1.0.1).
+- Deprecated: v1.0.0 (`cu7shield-loopfix.zip`) is **not to be used** (if v1.0.0 is installed, untick it and press Apply Changes, and use only v1.0.1).
 
 ---
 
@@ -319,7 +319,7 @@ function onDamageTaken(a) {
 2. **Global application.** Because the skill definition is changed, it applies equally to allies and enemies (intended behavior).
 3. **Normal reflection preserved.** The re-entrancy guard operates only "while reflection is executing" → normal reflection is preserved per attack.
 4. **Application safety mechanism.** It is applied only when the patch `expected` matches the vanilla script (if it is a different value, it is refused).
-5. **Backup/rollback.** Toggling/deleting the mod in WTMM restores vanilla.
+5. **Backup/rollback.** Unticking the mod in WTMM and pressing **Apply Changes** restores vanilla.
 
 ---
 

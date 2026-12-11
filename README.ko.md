@@ -18,8 +18,8 @@
 
 1. 이 저장소의 **Releases** 에서 최신 `cu7shield-fix.zip` 을 내려받는다.
 2. **WTMM**(Wartales Mod Manager)을 실행하고, WTMM 폴더의 `mods` 에 zip 을 넣는다(창에 드래그 앤 드롭도 가능).
-3. 목록에서 이 모드를 체크하고 **Deploy** 를 누른다.
-4. 되돌리려면 WTMM에서 이 모드를 Off 하거나 삭제(Uninstall)한다.
+3. 목록에서 이 모드를 체크하고 **변경 적용** 을 누른다.
+4. 되돌리려면 WTMM에서 이 모드를 체크 해제한 뒤 **변경 적용** 을 누른다.
 
 > 환경: **WTMM 런처** · **Wartales v1.0.48274** · 모드 패키지 `cu7shield-fix.zip` (v1.0.1, id `legbreaker.cu7shield-no-infinite-loop`)
 
@@ -50,7 +50,7 @@
 | 최종 수정 (v1.0.1, **확정**) | 전역 `var retaliating` **재진입 가드** — 반사 실행 중에만 재진입 차단, 정상 반사는 유지 |
 | 모드 | `mods_jackob\cu7shield-fix.zip` (v1.0.1, `legbreaker.cu7shield-no-infinite-loop`) |
 | 결과 | **인게임 검증 완료 — "아주 잘 작동해" (무한 루프 차단 + 반사 유지)** |
-| 롤백 | WTMM에서 모드 토글/삭제 (vanilla 복원) |
+| 롤백 | WTMM에서 모드 체크 해제 후 **변경 적용** (vanilla 복원) |
 | 동반 기록 | 겨자강장제 `BeltAccBarbs` = **같은 "고정값 반사" 클래스** → 잠재 무한 핑퐁 위험 (§9, **미패치**) |
 
 핵심 한 줄:
@@ -227,7 +227,7 @@ function skillEffect(s) {
 
 - 사용자 확인: **"아주 잘 작동해"**
 - 결과: **무한 루프 차단 + 반사 유지 동시 성공 → v1.0.1 확정.**
-- 폐기: v1.0.0(`cu7shield-loopfix.zip`)은 **사용 금지**(v1.0.0 설치 시 끄거나 삭제 후 v1.0.1만 사용).
+- 폐기: v1.0.0(`cu7shield-loopfix.zip`)은 **사용 금지**(v1.0.0 설치 시 체크 해제한 뒤 변경 적용하고 v1.0.1만 사용).
 
 ---
 
@@ -319,7 +319,7 @@ function onDamageTaken(a) {
 2. **전역 적용.** 스킬 정의 변경이므로 아군/적군 모두 동일 적용(의도된 동작).
 3. **정상 반사 보존.** 재진입 가드는 "반사 실행 중"에만 작동 → 공격 1회당 정상 반사 유지.
 4. **적용 안전장치.** 패치 `expected`가 vanilla script와 일치할 때만 적용(다른 값이면 거부).
-5. **백업/롤백.** WTMM에서 모드 **토글/삭제** 시 vanilla로 복원.
+5. **백업/롤백.** WTMM에서 모드를 **체크 해제한 뒤 변경 적용** 하면 vanilla로 복원.
 
 ---
 
